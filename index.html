@@ -685,6 +685,30 @@ const DEMOS={
       ...tapTracks(.6),spin('.gA',.9,2.0,90),spin('.gB',.9,2.0,-90),
       fadeOut('.pR',2.15),...shardTracks('shP',2.15),...praiseTracks('pr',2.2)
     ]},
+  /* core: color jars. The orange ring is freed and flies into the orange jar. The blue ring has no blue jar: it turns grey and stays */
+  jars:{D:6,
+    svg:()=>{const jar=(x,c,cls)=>`<rect x="${x}" y="14" width="24" height="30" rx="6" fill="#fff" fill-opacity=".18" stroke="#9AA3B2" stroke-width="1.5"/>`+
+        `<rect class="${cls||''} f${c}" x="${x+3}" y="20" width="18" height="21" rx="4" style="opacity:0"/>`+
+        `<rect x="${x+2}" y="9" width="20" height="7" rx="2.5" class="f${c}"/>`;
+      return jar(70,7)+jar(106,6,'jf')+
+        `<text x="82" y="56" text-anchor="middle" style="font:700 9px var(--display);fill:#8A93A3">0/1</text>`+
+        `<text class="c0" x="118" y="56" text-anchor="middle" style="font:700 9px var(--display);fill:#8A93A3">0/1</text>`+
+        `<text class="c1" x="118" y="56" text-anchor="middle" style="opacity:0;font:700 9px var(--display);fill:#2E9E5B">1/1</text>`+
+        `<g class="rA">${ringP(62,128,30,2,180,70)}${armP(92,128,110,128,2)}</g>`+
+        `<g class="gA" style="opacity:0">${(ringP(62,128,30,2,180,70)+armP(92,128,110,128,2)).replace(/class="[sf]2"/g,'stroke="#6B7383" fill="#6B7383"').replace(/fill="#6B7383"(?=[^>]*fill="none")/g,'')}</g>`+
+        `<g class="fly"><g class="rB">${bb(140,128,34)}${ringP(140,128,30,6,0,70)}</g></g>`+
+        tap(140,160)+shards(118,30,6,'shB',8,14)+praise(160,36,'Nice!','pr');},
+    tracks:()=>[
+      ...tapTracks(.6),
+      spin('.rB',.9,1.9,180),
+      ['.fly','transform',[[2.0,'translate(0px,0px) scale(1)'],[2.7,'translate(-22px,-99px) scale(.25)']]],
+      ['.fly','opacity',[[0,1],[2.65,1],[2.75,0]]],
+      ['.jf','opacity',[[0,0],[2.7,0],[2.85,.95]]],
+      ['.c0','opacity',[[0,1],[2.75,1],[2.8,0]]],['.c1','opacity',[[0,0],[2.75,0],[2.8,1]]],
+      ...shardTracks('shB',2.75),...praiseTracks('pr',2.8),
+      ['.rA','opacity',[[0,1],[3.3,1],[3.6,0]]],['.gA','opacity',[[0,0],[3.3,0],[3.6,1]]],
+      ['.gA','transform',[[3.6,'translate(0px,0px)'],[3.7,'translate(-4px,0px)'],[3.8,'translate(4px,0px)'],[3.9,'translate(0px,0px)']]]
+    ]},
   /* booster: Hint lights up every ring that can turn right now; locked or held rings stay dark */
   hint:{D:5.4,
     svg:()=>`${ringP(56,66,24,7,200,60)}${armP(80,66,116,66,7)}`+
@@ -860,6 +884,7 @@ function view(l){
 
   /* PER GAME: demo captions, one per DEMOS key */
   const DCAP={
+    jars:t('Turn the orange ring: the link breaks. The orange ring flies into the orange jar (1/1). There is no blue jar, so the blue ring turns grey and stays.','Xoay vòng cam: liên kết tách. Vòng cam bay vào lọ cam (1/1). Không có lọ xanh, nên vòng xanh chuyển xám và nằm lại.'),
     rotate:t('Tap and move the orange ring. It turns until its gap reaches the blue connector, the link breaks and both rings shatter.','Chạm và di chuyển vòng cam. Vòng xoay tới khi chỗ hở gặp đầu nối xanh, liên kết bị tách và cả hai vòng vỡ.'),
     bomb:t('The blue ring is pinned and no turn frees it. Tap the orange ring: the bomb on it turns into the blue ring and both rings blow up. The pin locks nothing now, so it shatters.','Vòng xanh bị chốt giữ, không lần xoay nào gỡ được. Chạm vòng cam: quả bom trên nó xoay tới chạm vòng xanh và cả hai vòng nổ tung. Chốt không còn khóa gì nên tự vỡ.'),
     pin:t('The red pin stands on its own and locks both rings. Turn each ring until its gap passes the pin. The pin locks nothing now, so it shatters by itself.','Chốt đỏ đứng riêng và khóa cả hai vòng. Xoay từng vòng cho chỗ hở đi qua chốt. Chốt không còn khóa gì nên tự vỡ.'),
@@ -883,19 +908,23 @@ function view(l){
     ent(t('How it plays','Cách chơi'),ul([
       t(`Each level is a cluster of colored open rings (C shapes) hooked to each other by connectors. The player taps and moves a ring to rotate it.`,
         `Mỗi màn là một cụm vòng hở (hình chữ C) nhiều màu, móc vào nhau bằng đầu nối. Người chơi chạm và di chuyển để xoay vòng.`),
-      t(`When a ring’s gap turns over a connector, that link comes apart. A piece with no links left shatters into shards and gives points.`,
-        `Khi chỗ hở của vòng xoay tới đầu nối, liên kết đó bị tách. Vật nào không còn liên kết thì vỡ vụn và cộng điểm.`),
+      t(`When a ring’s gap turns over a connector, that link comes apart.`,
+        `Khi chỗ hở của vòng xoay tới đầu nối, liên kết đó bị tách.`),
+      t(`Each ring has one color. A row of color jars sits at the top of the screen.`,
+        `Mỗi vòng có một màu. Phía trên màn có một hàng lọ màu.`),
+      t(`A freed ring clears only if a jar of its color is on top: it flies into the jar and gives points. If not, it does not shatter.`,
+        `Vòng được gỡ chỉ được dọn khi phía trên có lọ cùng màu: vòng bay vào lọ và cộng điểm. Nếu không có, vòng không vỡ.`),
       t(`Freeing one ring can free its neighbors too, so one tap can clear several pieces.`,
         `Gỡ một vòng có thể làm các vòng bên cạnh cũng được gỡ, nên một lần chạm có thể dọn nhiều vật.`)
     ]))+
     ent(t('Win and lose','Thắng và thua'),params([
-      [t('Win','Thắng'),t(`Every ring and piece on the board is cleared.`,`Dọn hết mọi vòng và vật trên màn.`)],
+      [t('Win','Thắng'),t(`Every ring and piece on the board is cleared. All jars are filled.`,`Dọn hết mọi vòng và vật trên màn. Mọi lọ đều đầy.`)],
       [t('Timer','Đồng hồ'),ul([
         t(`Each level has its own play time. Seconds per level: set in the level config, TBD.`,`Mỗi màn có thời gian chơi riêng. Số giây mỗi màn: đặt trong config màn, TBD.`),
         t(`The timer starts when the player moves the first ring.`,`Đồng hồ bắt đầu chạy khi người chơi xoay vòng đầu tiên.`),
-        t(`Where and how the timer shows on the HUD: TBD.`,`Vị trí và cách hiện đồng hồ trên HUD: TBD.`)
+        t(`It shows at the top, under the level number, as mm:ss (02:34 in the demo video).`,`Đồng hồ hiện ở trên cùng, dưới số màn, dạng mm:ss (02:34 trong video demo).`)
       ])],
-      [t('Lose','Thua'),t(`The timer reaches 0 before the level is cleared. Revive shows first (1.3).`,`Đồng hồ về 0 mà chưa dọn xong màn. Hiện Hồi sinh trước (1.3).`)]
+      [t('Lose','Thua'),t(`The timer reaches 0 before the level is cleared. Revive shows first (1.3). There is no other lose state: a board with no useful move left just runs the timer down.`,`Đồng hồ về 0 mà chưa dọn xong màn. Hiện Hồi sinh trước (1.3). Không có trạng thái thua nào khác: màn hết nước đi có ích thì chỉ chờ hết giờ.`)]
     ]));
 
   B['main-game-mechanics']=
@@ -921,9 +950,21 @@ function view(l){
       t(`Once free, the arm turns with its ring. It cannot pass another connector, a pin, a bar or a bomb: the ring stops there, so the player may need to turn the other way or clear the part in the way first.`,`Khi đã tự do, tay xoay theo vòng của nó. Tay không đi xuyên qua đầu nối khác, chốt, thanh hay bom: vòng dừng tại đó, nên người chơi có thể phải xoay chiều ngược lại hoặc dọn vật cản trước.`),
       t(`Once all its connectors are out, the ring can turn again.`,`Khi mọi đầu nối đã tuột ra, vòng xoay lại được.`)
     ]))+
+    ent(nm('Color jar','Lọ màu'),ul([
+      t(`A row of jars at the top of the screen. Each jar has a colored lid: that is its color.`,`Hàng lọ ở phía trên màn. Mỗi lọ có nắp màu: đó là màu của lọ.`),
+      t(`4 jar slots. A 5th slot shows “+” and “AD”: watch an ad to open it.`,`4 ô lọ. Ô thứ 5 hiện “+” và “AD”: xem quảng cáo để mở.`)+' '+inf,
+      t(`Each jar holds 1 ring. Its counter shows 0/1, then 1/1.`,`Mỗi lọ chứa 1 vòng. Bộ đếm hiện 0/1, rồi 1/1.`),
+      t(`A full jar flies away. The next jar in the queue takes its slot.`,`Lọ đầy thì bay đi. Lọ tiếp theo trong hàng chờ vào ô đó.`),
+      t(`Jar queue: the order is set per level in the level config. When the queue runs out, empty slots stay empty.`,`Hàng chờ lọ: thứ tự đặt theo từng màn trong config màn. Hết hàng chờ thì ô trống để trống.`),
+      t(`There is one jar for every ring in the level, so the queue always ends with every ring cleared.`,`Mỗi vòng trong màn có đúng một lọ, nên hết hàng chờ là dọn hết vòng.`)+' '+inf
+    ]),[seen],demo('jars'))+
     ent(t('Clear rule','Quy tắc dọn'),ul([
-      t(`A piece with no links left shatters at once: shards of its color burst out and fade.`,`Vật không còn liên kết vỡ ngay: mảnh vụn cùng màu bung ra rồi mờ dần.`),
-      t(`Clears chain: in level 1, freeing one connector cleared both rings together.`,`Dọn theo chuỗi: ở màn 1, tách một đầu nối là cả hai vòng cùng vỡ.`),
+      t(`A ring with no links left is freed.`,`Vòng không còn liên kết thì được gỡ.`),
+      t(`Freed, and a jar of its color is on top: it flies into that jar and shatters (praise and shards). The jar counts +1.`,`Được gỡ và phía trên có lọ cùng màu: vòng bay vào lọ đó rồi vỡ (lời khen và mảnh vụn). Lọ +1.`),
+      t(`Freed, but no jar of its color is on top: it does not shatter. It turns dark grey and stays in place.`,`Được gỡ nhưng phía trên không có lọ cùng màu: vòng không vỡ. Vòng chuyển xám tối và nằm lại tại chỗ.`),
+      t(`A grey ring stays solid and can still be turned. When a jar of its color comes up, it flies into the jar by itself.`,`Vòng xám vẫn là vật cứng và vẫn xoay được. Khi lọ cùng màu xuất hiện, vòng tự bay vào lọ.`)+' '+inf,
+      t(`Two freed rings of the same color and one jar: the first freed goes in first. TBD.`,`Hai vòng cùng màu được gỡ mà chỉ có một lọ: vòng được gỡ trước vào trước. TBD.`),
+      t(`Elements (${P.el1}, ${P.el2}, …) have no jar: they clear as their own rules say.`,`Các yếu tố (${P.el1}, ${P.el2}, …) không có lọ: dọn theo luật riêng của chúng.`)+' '+inf,
       t(`Every clear adds points to the score in the HUD.`,`Mỗi lần dọn cộng điểm vào ô điểm trên HUD.`)
     ]))+
     ent(t('Score and praise','Điểm và lời khen'),ul([
@@ -1265,6 +1306,11 @@ function view(l){
       [anim(3),t('Win: the squirrel jumps with confetti, then the win screen opens.','Thắng: chú sóc nhảy lên cùng pháo giấy, rồi mở màn hình thắng.')]
     ]));
 
+  B['core-game-object-concept']+=ent(nm('Color jar','Lọ màu'),params([
+      [t('Look','Hình ảnh'),t('Clear glass jar with a colored lid. Counter under it: 0/1. The ad slot shows “+” and an “AD” tag.','Lọ thủy tinh trong, nắp màu. Bộ đếm bên dưới: 0/1. Ô quảng cáo hiện “+” và nhãn “AD”.')],
+      [t('Animation','Chuyển động'),t('A ring flies into its jar in a long arc, the jar fills with its color and shows 1/1, then flies away. The next jar slides in. A freed ring with no jar turns dark grey and shakes.','Vòng bay vào lọ theo một đường cong dài, lọ đầy màu và hiện 1/1, rồi bay đi. Lọ tiếp theo trượt vào. Vòng được gỡ mà không có lọ thì chuyển xám tối và rung.')]
+    ]));
+
   const an=t('Animation','Chuyển động'),look=t('Look','Hình ảnh');
   B['element-object-concept']=
     ent(N.bar,params([[look,t('A grey metal bar, straight or bent, with rounded ends.','Thanh kim loại xám, thẳng hoặc gập khúc, đầu bo tròn.')],[an,t('Comes out: slides away and fades, its pins pop with it.','Khi rút ra: trượt đi và mờ dần, các chốt bật ra theo.')]]))+
@@ -1293,6 +1339,9 @@ function view(l){
     ['Ring Rotate','core',t('A ring turns after a tap','Vòng xoay sau khi chạm'),1],
     ['Link Break','core',t('A connector comes off a ring','Đầu nối tuột khỏi vòng'),1],
     ['Ring Shatter','core',t('A piece shatters','Một vật vỡ vụn'),2],
+    ['Ring Into Jar','core',t('A freed ring flies into its jar','Vòng được gỡ bay vào lọ'),1],
+    ['Jar Full','core',t('A jar is full and flies away','Lọ đầy và bay đi'),1],
+    ['No Jar','core',t('A freed ring has no jar and turns grey','Vòng được gỡ không có lọ và chuyển xám'),1],
     ['Praise','core',t('Great! / Excellent! / Amazing! / Incredible! pops','Lời khen Great! / Excellent! / Amazing! / Incredible! hiện lên'),0],
     ['Pin Break','el',t(`A ${P.el1} that locks nothing shatters`,`${P.el1} hết khóa và tự vỡ`),2],
     ['Bomb Explode','el',t(`A ${P.el2} touches another ring and explodes`,`${P.el2} chạm vòng khác và nổ`),3],
@@ -1546,6 +1595,12 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('Nov 30, 2026','30/11/2026'),
+      ent(t('Color jars','Lọ màu'),ul([
+        t(`New core rule from the demo video: each ring has one color, and a row of color jars sits at the top.`,`Luật lõi mới theo video demo: mỗi vòng một màu, phía trên có hàng lọ màu.`),
+        t(`A freed ring clears only into a jar of its color. With no matching jar it turns grey and stays.`,`Vòng được gỡ chỉ được dọn vào lọ cùng màu. Không có lọ thì vòng chuyển xám và nằm lại.`),
+        t(`Jar capacity 1. Jar queue order set per level. Timer shown under the level number.`,`Mỗi lọ chứa 1 vòng. Thứ tự hàng chờ lọ đặt theo màn. Đồng hồ hiện dưới số màn.`)
+      ])))+
     day(t('Nov 26, 2026','26/11/2026'),
       ent(t('Straight Bar slides through its pins','Thanh thẳng trượt qua chốt'),ul([
         t(`A bar no longer rests its ends on ring tubes. It runs into rings through their gaps, and a ring with a bar in its gap cannot turn.`,`Đầu thanh không còn tựa lên thân vòng. Thanh chọc vào trong vòng qua chỗ hở, và vòng có thanh trong chỗ hở thì không xoay được.`),
