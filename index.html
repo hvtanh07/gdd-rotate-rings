@@ -953,18 +953,19 @@ function view(l){
     ent(nm('Color jar','Lọ màu'),ul([
       t(`A row of jars at the top of the screen. Each jar has a colored lid: that is its color.`,`Hàng lọ ở phía trên màn. Mỗi lọ có nắp màu: đó là màu của lọ.`),
       t(`4 jar slots. A 5th slot shows “+” and “AD”: watch an ad to open it.`,`4 ô lọ. Ô thứ 5 hiện “+” và “AD”: xem quảng cáo để mở.`)+' '+inf,
-      t(`Each jar holds 1 ring. Its counter shows 0/1, then 1/1.`,`Mỗi lọ chứa 1 vòng. Bộ đếm hiện 0/1, rồi 1/1.`),
+      t(`Each jar shows how many pieces of its color it needs: 0/1 needs 1, 0/2 needs 2. Each ring or ${P.bar} of that color fills 1 unit.`,`Mỗi lọ ghi số vật cùng màu cần fill: 0/1 cần 1, 0/2 cần 2. Mỗi vòng hoặc ${P.bar} cùng màu fill 1 đơn vị.`),
       t(`A full jar flies away. The next jar in the queue takes its slot.`,`Lọ đầy thì bay đi. Lọ tiếp theo trong hàng chờ vào ô đó.`),
-      t(`Jar queue: the order is set per level in the level config. When the queue runs out, empty slots stay empty.`,`Hàng chờ lọ: thứ tự đặt theo từng màn trong config màn. Hết hàng chờ thì ô trống để trống.`),
-      t(`There is one jar for every ring in the level, so the queue always ends with every ring cleared.`,`Mỗi vòng trong màn có đúng một lọ, nên hết hàng chờ là dọn hết vòng.`)+' '+inf
+      t(`Jar queue: the order and the number on each jar are set per level in the level config. When the queue runs out, empty slots stay empty.`,`Hàng chờ lọ: thứ tự và số trên mỗi lọ đặt theo từng màn trong config màn. Hết hàng chờ thì ô trống để trống.`),
+      t(`Jar sizes per level are set so that the units of each color match the colored pieces of that color.`,`Số trên các lọ đặt theo màn, sao cho tổng đơn vị mỗi màu bằng số vật có màu đó.`)
     ]),[seen],demo('jars'))+
     ent(t('Clear rule','Quy tắc dọn'),ul([
       t(`A ring with no links left is freed.`,`Vòng không còn liên kết thì được gỡ.`),
       t(`Freed, and a jar of its color is on top: it flies into that jar and shatters (praise and shards). The jar counts +1.`,`Được gỡ và phía trên có lọ cùng màu: vòng bay vào lọ đó rồi vỡ (lời khen và mảnh vụn). Lọ +1.`),
       t(`Freed, but no jar of its color is on top: it does not shatter. It turns dark grey and stays in place.`,`Được gỡ nhưng phía trên không có lọ cùng màu: vòng không vỡ. Vòng chuyển xám tối và nằm lại tại chỗ.`),
       t(`A grey ring stays solid and can still be turned. When a jar of its color comes up, it flies into the jar by itself.`,`Vòng xám vẫn là vật cứng và vẫn xoay được. Khi lọ cùng màu xuất hiện, vòng tự bay vào lọ.`)+' '+inf,
-      t(`Two freed rings of the same color and one jar: the first freed goes in first. TBD.`,`Hai vòng cùng màu được gỡ mà chỉ có một lọ: vòng được gỡ trước vào trước. TBD.`),
-      t(`Elements (${P.el1}, ${P.el2}, …) have no jar: they clear as their own rules say.`,`Các yếu tố (${P.el1}, ${P.el2}, …) không có lọ: dọn theo luật riêng của chúng.`)+' '+inf,
+      t(`More freed pieces of a color than the jar has room for: the first freed goes in first, the rest wait grey. TBD.`,`Số vật cùng màu được gỡ nhiều hơn chỗ còn trong lọ: vật được gỡ trước vào trước, các vật còn lại chờ ở trạng thái xám. TBD.`),
+      t(`Empty pieces: a ring or ${P.bar} can be empty, with no color. It needs no jar and clears as normal once freed.`,`Vật rỗng: vòng hoặc ${P.bar} có thể rỗng, không chứa màu. Vật rỗng không cần lọ và được dọn như thường khi được gỡ.`),
+      t(`${P.el1} has no color and needs no jar. Other elements clear as their own rules say.`,`${P.el1} không có màu và không cần lọ. Các yếu tố khác dọn theo luật riêng.`),
       t(`Every clear adds points to the score in the HUD.`,`Mỗi lần dọn cộng điểm vào ô điểm trên HUD.`)
     ]))+
     ent(t('Score and praise','Điểm và lời khen'),ul([
@@ -1124,6 +1125,15 @@ function view(l){
         t(`Ad or purchase fails: back to the popup. The timer stays paused while the popup is open.`,`Quảng cáo hoặc giao dịch lỗi: quay lại popup. Đồng hồ dừng khi popup đang mở.`)
       ])))+
 
+    sys(nm('Auto center','Tự căn giữa'),
+      lead(t(`Keeps the board in the middle of the screen.`,`Giữ màn chơi ở giữa màn hình.`))+
+      ul([
+        t(`After 2 s with no player input, the game moves the board back to the center of the screen.`,`Sau 2 giây người chơi không tương tác, game tự đưa màn chơi về giữa màn hình.`),
+        t(`Every touch restarts the 2 s count.`,`Mỗi lần chạm thì đếm lại 2 giây từ đầu.`),
+        t(`The move is smooth, not a jump. Duration: TBD.`,`Màn chơi di chuyển mượt, không nhảy. Thời gian di chuyển: TBD.`),
+        t(`It waits until a ring stops turning and no piece is flying to a jar.`,`Chờ tới khi vòng ngừng xoay và không còn vật nào đang bay vào lọ.`)
+      ])+`<p class="note">${t(`Remote config: <code>auto_center_idle_seconds</code> = 2.`,`Cấu hình từ xa: <code>auto_center_idle_seconds</code> = 2.`)}</p>`)+
+
     sys(nm('Win screen','Màn hình thắng'),
       lead(t(`What the Victory screen shows in levels 1–10.`,`Những gì màn hình chiến thắng hiện ở màn 1–10.`))+
       kv([
@@ -1141,6 +1151,7 @@ function view(l){
   B['elements-mechanics']=
     ent(N.bar,ul([
       t(`A straight or bent metal bar. It does not turn.`,`Thanh kim loại thẳng hoặc gập khúc. Thanh không xoay.`),
+      t(`It has a color, like a ring. When it comes out, it fills 1 unit of a jar of its color. An empty bar (no color) clears as normal.`,`Thanh có màu, như vòng. Khi được rút ra, thanh fill 1 đơn vị vào lọ cùng màu. Thanh rỗng (không màu) dọn như thường.`),
       t(`It runs into a ring through the ring's gap. While it is in, that ring cannot turn: the bar is in the way of its tube.`,`Thanh chọc vào trong vòng qua chỗ hở của vòng. Khi thanh còn ở trong, vòng đó không xoay được: thanh chặn thân vòng.`),
       t(`${P.el1}s on the bar hold it. A pin works like a sleeve: the bar can only slide along one line, the line of the bar where the pin is.`,`${P.el1} trên thanh giữ thanh. Chốt như một ống nối: thanh chỉ trượt được trên 1 đường duy nhất, theo hướng đoạn thanh có chốt.`),
       t(`Pull it out: tap and drag the bar to slide it out of its pins. It stops when it hits a ring tube or another part.`,`Rút thanh: chạm và kéo thanh để trượt nó ra khỏi chốt. Thanh dừng khi chạm thân vòng hoặc vật khác.`),
@@ -1596,10 +1607,17 @@ function view(l){
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
     day(t('Nov 30, 2026','30/11/2026'),
+      ent(t('Auto center','Tự căn giữa'),ul([
+        t(`Added to 1.3: after 2 s with no input, the game moves the board back to the center.`,`Thêm vào 1.3: sau 2 giây không tương tác, game tự đưa màn chơi về giữa.`)
+      ]))+
+      ent(t('Jar numbers and empty pieces','Số trên lọ và vật rỗng'),ul([
+        t(`Each jar needs as many pieces of its color as its number says (0/1, 0/2, …). Each ring or ${P.bar} fills 1 unit.`,`Mỗi lọ cần số vật cùng màu theo số ghi trên lọ (0/1, 0/2, …). Mỗi vòng hoặc ${P.bar} fill 1 đơn vị.`),
+        t(`Jar order and numbers are set per level. Empty rings and bars have no color and clear as normal. ${P.el1} has no color.`,`Thứ tự và số trên lọ đặt theo màn. Vòng và thanh rỗng không màu, dọn như thường. ${P.el1} không có màu.`)
+      ]))+
       ent(t('Color jars','Lọ màu'),ul([
         t(`New core rule from the demo video: each ring has one color, and a row of color jars sits at the top.`,`Luật lõi mới theo video demo: mỗi vòng một màu, phía trên có hàng lọ màu.`),
         t(`A freed ring clears only into a jar of its color. With no matching jar it turns grey and stays.`,`Vòng được gỡ chỉ được dọn vào lọ cùng màu. Không có lọ thì vòng chuyển xám và nằm lại.`),
-        t(`Jar capacity 1. Jar queue order set per level. Timer shown under the level number.`,`Mỗi lọ chứa 1 vòng. Thứ tự hàng chờ lọ đặt theo màn. Đồng hồ hiện dưới số màn.`)
+        t(`Jar queue order set per level. Timer shown under the level number.`,`Thứ tự hàng chờ lọ đặt theo màn. Đồng hồ hiện dưới số màn.`)
       ])))+
     day(t('Nov 26, 2026','26/11/2026'),
       ent(t('Straight Bar slides through its pins','Thanh thẳng trượt qua chốt'),ul([
