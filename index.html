@@ -1304,16 +1304,16 @@ function view(l){
   /* PER GAME */
   B['game-concept']=`<p>${t(`A calm, clean puzzle. Warm cream background, nothing else on the board. Rings look like glossy plastic tubes in bright colors, with a light highlight line. A cartoon squirrel mascot holding a green ring cheers on the win screen. The build seen is in Vietnamese. Concept art link: TBD.`,
     `Puzzle nhẹ nhàng, gọn gàng. Nền kem ấm, trên màn không có gì khác. Vòng trông như ống nhựa bóng màu tươi, có đường sáng. Linh vật là chú sóc hoạt hình cầm vòng xanh lá, cổ vũ ở màn hình thắng. Bản build trong video dùng tiếng Việt. Link concept art: chưa có (TBD).`)}</p>`+
-    ent(t('Level themes','Theme màn chơi'),
-      `<p>${t(`The game has 3 themes. Each level sets its theme in level config with the field <code>theme</code> (1, 2 or 3). The theme changes only the look; rules and numbers stay the same. Theme names and art: TBD.`,`Game có 3 theme. Mỗi màn đặt theme trong level config bằng trường <code>theme</code> (1, 2 hoặc 3). Theme chỉ đổi hình ảnh; luật và con số giữ nguyên. Tên theme và art: TBD.`)}</p>`+
-      table(t('Theme by level','Theme theo màn'),[t('Levels','Màn'),t('Theme','Theme')],[
-        ['1–10','1'],['11–20','2'],['21–30','3'],
-        ['31–40',t('Mixed: 1, 2, 3, 2, 1, 3, 1, 3, 2, 3','Xen kẽ: 1, 2, 3, 2, 1, 3, 1, 3, 2, 3')]
+    ent(t('Themes','Theme'),
+      `<p>${t(`The game has 3 themes. A theme changes only the look; rules and numbers stay the same. Themes unlock by level, not per level config. Theme names and art: TBD.`,`Game có 3 theme. Theme chỉ đổi hình ảnh; luật và con số giữ nguyên. Theme mở khóa theo màn, không đặt trong level config. Tên theme và art: TBD.`)}</p>`+
+      table(t('Theme unlock','Mở khóa theme'),[t('Theme','Theme'),t('Unlocks at','Mở khóa ở'),t('Remote config','Cấu hình từ xa')],[
+        ['1',t('Default (from the start)','Mặc định (có từ đầu)'),'—'],
+        ['2',t('Level 11','Màn 11'),'<code>theme_2_unlock_level</code>'],
+        ['3',t('Level 21','Màn 21'),'<code>theme_3_unlock_level</code>']
       ])+
       ul([
-        t(`Levels 1–30: one theme per block of 10 levels.`,`Màn 1–30: mỗi khối 10 màn một theme.`),
-        t(`Levels 31–40: themes switch; two levels in a row never share a theme.`,`Màn 31–40: theme đổi qua lại; 2 màn liền nhau không trùng theme.`),
-        t(`Missing or out-of-range value: the game uses theme 1.`,`Thiếu hoặc sai giá trị: game dùng theme 1.`)
+        t(`A theme unlocks when the player reaches its level.`,`Theme mở khóa khi player tới màn của nó.`),
+        t(`Unlock popup and how the player picks a theme: TBD.`,`Popup mở khóa và cách player chọn theme: TBD.`)
       ]));
 
   const colors=[t('Red','Đỏ'),t('Blue','Xanh dương'),t('Green','Xanh lá'),t('Yellow','Vàng'),t('Pink','Hồng'),t('Orange','Cam'),t('Purple','Tím'),t('Cyan','Xanh ngọc')];
@@ -1406,6 +1406,10 @@ function view(l){
     rc(t('Level loop back','Lặp lại màn chơi'),[
       ['level_loop_last_level',t('Last level. After it, the game loops back.','Màn cuối cùng. Sau màn này, game quay lại lặp màn.'),'40',t('level','màn')],
       ['level_loop_start_level',t('Level the loop starts from','Màn bắt đầu vòng lặp'),'21',t('level','màn')]
+    ])+
+    rc(t('Themes','Theme'),[
+      ['theme_2_unlock_level',t('Level where theme 2 unlocks','Màn mở khóa theme 2'),'11',t('level','màn')],
+      ['theme_3_unlock_level',t('Level where theme 3 unlocks','Màn mở khóa theme 3'),'21',t('level','màn')]
     ])+
     rc(t('Lives','Mạng'),[
       ['lives_max',t('Maximum lives','Số mạng tối đa'),'5',lives],
@@ -1617,6 +1621,11 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('Dec 2, 2026','02/12/2026'),
+      ent(t('Theme unlock','Mở khóa theme'),ul([
+        t(`Themes no longer set per level. Theme 1 is the default, theme 2 unlocks at level 11, theme 3 at level 21.`,`Bỏ theme theo từng màn. Theme 1 mặc định, theme 2 mở ở màn 11, theme 3 mở ở màn 21.`),
+        t(`Removed the level config field <code>theme</code>. New remote config keys <code>theme_2_unlock_level</code> and <code>theme_3_unlock_level</code>.`,`Bỏ trường <code>theme</code> trong level config. Thêm key cấu hình từ xa <code>theme_2_unlock_level</code> và <code>theme_3_unlock_level</code>.`)
+      ])))+
     day(t('Dec 1, 2026','01/12/2026'),
       ent(t('Level themes','Theme màn chơi'),ul([
         t(`Added to 3.1: 3 themes, set per level with the level config field <code>theme</code> (1–3).`,`Thêm vào 3.1: 3 theme, đặt theo màn bằng trường <code>theme</code> (1–3) trong level config.`),
