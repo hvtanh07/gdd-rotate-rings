@@ -1061,7 +1061,7 @@ function view(l){
         <p class="upm-cap">${t('The two buttons sit side by side under the element unlock progress bar.','Hai nút nằm cạnh nhau, dưới thanh tiến độ mở khóa yếu tố.')}</p>`)+
       panel(t('Flow','Diễn biến'),ol([
         t(`Screen opens with the base reward (${GBASE}).`,`Màn hình mở với thưởng gốc (${GBASE}).`),
-        t(`Tap <b>Bonus</b>: a rewarded ad plays.`,`Chạm <b>Thưởng thêm</b>: phát quảng cáo có thưởng.`)+' '+inf,
+        t(`Tap <b>Bonus</b>: a rewarded ad plays.`,`Chạm <b>Thưởng thêm</b>: phát quảng cáo có thưởng.`),
         t(`Ad ends: coins ×2 (${GBASE*2}), then the next level.`,`Hết quảng cáo: xu ×2 (${GBASE*2}), rồi sang màn tiếp theo.`),
         t(`Tap <b>Next Level</b>: base reward, then the next level.`,`Chạm <b>Màn tiếp theo</b>: nhận thưởng gốc, rồi sang màn tiếp theo.`)
       ]))+
@@ -1633,7 +1633,8 @@ function view(l){
         t(`Levels 1–5: no win screen, only “Excellent!” and confetti. Coins are added silently.`,`Màn 1–5: không có màn hình thắng, chỉ có chữ “Excellent!” và pháo giấy. Xu được cộng ẩn.`),
         t(`Levels 6–10: win screen with the element unlock bar and one big Next Level button.`,`Màn 6–10: màn hình thắng có thanh mở khóa yếu tố và 1 nút Màn tiếp theo to.`),
         t(`Level 11 on: Next Level and Bonus (×2 reward). The swinging gauge is removed.`,`Từ màn 11: nút Màn tiếp theo và Thưởng thêm (×2 phần thưởng). Bỏ đồng hồ kim lắc.`),
-        t(`The element unlock bar is hidden after the last element unlocks.`,`Thanh mở khóa yếu tố ẩn sau khi mở yếu tố cuối.`)
+        t(`The element unlock bar is hidden after the last element unlocks.`,`Thanh mở khóa yếu tố ẩn sau khi mở yếu tố cuối.`),
+        t(`Bonus needs a rewarded ad (confirmed).`,`Nút Thưởng thêm cần xem quảng cáo (đã xác nhận).`)
       ])))+
     day(t('Nov 30, 2026','30/11/2026'),
       ent(t('Auto center','Tự căn giữa'),ul([
