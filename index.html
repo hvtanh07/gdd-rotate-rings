@@ -1040,8 +1040,8 @@ function view(l){
       panel(t('Flow','Diễn biến'),ol([
         t(`Tap the RV Slot: the rewarded ad plays. The level timer pauses.`,`Chạm ô quảng cáo thưởng: quảng cáo có thưởng chạy. Đồng hồ màn tạm dừng.`),
         t(`Ad ends: the slot opens with the lid color. Grey rings of that color fly in at once.`,`Hết quảng cáo: ô mở ra với màu nắp. Vòng xám cùng màu bay vào lọ ngay.`),
-        t(`For the rest of the level it works like the other 4 slots: a full jar leaves, the next jar in the queue takes its place.`,`Đến hết màn, ô hoạt động như 4 ô kia: lọ đầy bay đi, lọ kế tiếp trong hàng chờ vào thay.`)+' '+inf,
-        t(`A new level or a restart: the slot is locked again.`,`Màn mới hoặc chơi lại: ô khóa lại.`)+' '+inf
+        t(`For the rest of the level it works like the other 4 slots: a full jar leaves, the next jar in the queue takes its place.`,`Đến hết màn, ô hoạt động như 4 ô kia: lọ đầy bay đi, lọ kế tiếp trong hàng chờ vào thay.`),
+        t(`A new level or a restart: the slot is locked again.`,`Màn mới hoặc chơi lại: ô khóa lại.`)
       ]))+
       panel(t('Edge cases','Trường hợp đặc biệt'),
         table(t('RV Slot edge cases','Trường hợp đặc biệt của ô quảng cáo thưởng'),[t('Case','Trường hợp'),t('Result','Kết quả')],[
@@ -1640,6 +1640,7 @@ function view(l){
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
     day(t('Dec 11, 2026','11/12/2026'),
       ent(t('RV Slot','Ô quảng cáo thưởng'),ul([
+        t(`Confirmed: the open slot stays open for the rest of the level, and it locks again on a new level or a restart.`,`Đã xác nhận: ô đã mở giữ tới hết màn, và khóa lại khi sang màn mới hoặc chơi lại.`),
         t(`New system in 1.3: the 5th jar slot opens after a rewarded ad. It opens a jar for grey rings first (ring freed first), then the next jar in the queue. The lid shows that color.`,`Thêm hệ thống ở 1.3: ô lọ thứ 5 mở sau khi xem quảng cáo có thưởng. Ô ưu tiên mở lọ cho vòng xám (vòng gỡ sớm nhất), sau đó tới lọ kế tiếp trong hàng chờ. Nắp lọ hiện màu đó.`),
         t(`New section 2.6 RV Slot tutorial: 2 steps, once, at the first grey ring from level 6. It closes by itself and never forces the ad.`,`Thêm mục 2.6 Hướng dẫn ô quảng cáo thưởng: 2 bước, 1 lần, lúc gặp vòng xám đầu tiên từ màn 6. Tự tắt, không bắt xem quảng cáo.`),
         t(`New remote config key <code>rv_slot_tutorial_level</code> (6).`,`Thêm key cấu hình từ xa <code>rv_slot_tutorial_level</code> (6).`)
