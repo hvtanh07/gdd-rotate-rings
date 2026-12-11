@@ -506,7 +506,8 @@ const SECTIONS=[
     {id:'ftue-level-win-logic',n:'2.2',en:'FTUE Level win logic',vi:'FTUE Level win logic'},
     {id:'ftue-steps',n:'2.3',en:'FTUE steps',vi:'Các bước FTUE'},
     {id:'element-tutorial',n:'2.4',en:'Element tutorial',vi:'Hướng dẫn yếu tố đặc biệt'},
-    {id:'booster-tutorial',n:'2.5',en:'Booster tutorial',vi:'Hướng dẫn công cụ hỗ trợ'}]},
+    {id:'booster-tutorial',n:'2.5',en:'Booster tutorial',vi:'Hướng dẫn công cụ hỗ trợ'},
+    {id:'rv-slot-tutorial',n:'2.6',en:'RV Slot tutorial',vi:'Hướng dẫn ô quảng cáo thưởng'}]},
   {id:'object-set--animation',n:'3',c:3,en:'Object set & animation',vi:'Đối tượng & chuyển động',subs:[
     {id:'game-concept',n:'3.1',en:'Game concept',vi:'Ý tưởng game'},
     {id:'core-game-object-concept',n:'3.2',en:'Core game objects',vi:'Đối tượng chính'},
@@ -894,7 +895,7 @@ function view(l){
     ]))+
     ent(nm('Color jar','Lọ màu'),ul([
       t(`A row of jars at the top of the screen. Each jar has a colored lid: that is its color.`,`Hàng lọ ở phía trên màn. Mỗi lọ có nắp màu: đó là màu của lọ.`),
-      t(`4 jar slots. A 5th slot shows “+” and “AD”: watch an ad to open it.`,`4 ô lọ. Ô thứ 5 hiện “+” và “AD”: xem quảng cáo để mở.`)+' '+inf,
+      t(`4 jar slots. A 5th slot shows “+” and “AD”: watch an ad to open it (RV Slot, see <a href="#additional-mechanics">1.3</a>).`,`4 ô lọ. Ô thứ 5 hiện “+” và “AD”: xem quảng cáo để mở (ô quảng cáo thưởng, xem <a href="#additional-mechanics">1.3</a>).`),
       t(`Each jar shows how many pieces of its color it needs: 0/1 needs 1, 0/2 needs 2. Each ring or ${P.bar} of that color fills 1 unit.`,`Mỗi lọ ghi số vật cùng màu cần fill: 0/1 cần 1, 0/2 cần 2. Mỗi vòng hoặc ${P.bar} cùng màu fill 1 đơn vị.`),
       t(`A full jar flies away. The next jar in the queue takes its slot.`,`Lọ đầy thì bay đi. Lọ tiếp theo trong hàng chờ vào ô đó.`),
       t(`Jar queue: the order and the number on each jar are set per level in the level config. When the queue runs out, empty slots stay empty.`,`Hàng chờ lọ: thứ tự và số trên mỗi lọ đặt theo từng màn trong config màn. Hết hàng chờ thì ô trống để trống.`),
@@ -928,7 +929,7 @@ function view(l){
   const lead=x=>`<p class="lead">${x}</p>`;
 
   /* 1.3 order: hearts, element unlock progress, win screen bonus, level loop back, revive, then the systems seen in the video.
-     The RV Slot is left out: the game has no slot row. */
+     The RV Slot is the 5th jar slot. */
   B['additional-mechanics']=
     sys(nm('Heart system (lives)','Hệ thống tim'),
       lead(t(`Limits how often the player can lose and replay. Lives refill over time.`,
@@ -1015,6 +1016,41 @@ function view(l){
           [t('While the ad plays','Lúc quảng cáo chạy'),t('All input locked','Khóa mọi thao tác')]
         ],'compact')+
         `<p class="note">${t(`The multiplier (<code>level_win_ad_multiplier</code>, ×2) and the daily ad limit are remote config.`,`Hệ số nhân (<code>level_win_ad_multiplier</code>, ×2) và giới hạn quảng cáo mỗi ngày nằm trong cấu hình từ xa.`)}</p>`))+
+
+    sys(nm('Reward ads slot (RV Slot)','Ô quảng cáo thưởng'),
+      lead(t(`The 5th jar slot. Watch a rewarded ad to open it and get one more jar on top in this level.`,
+             `Ô lọ thứ 5. Xem quảng cáo có thưởng để mở ô và có thêm 1 lọ ở phía trên trong màn này.`))+
+      tiles([
+        ['4',t('Jar slots by default','Số ô lọ mặc định')],
+        ['5',t('Jar slots with the RV Slot','Số ô lọ khi mở ô quảng cáo')]
+      ])+
+      panel(t('Which jar it opens','Ô mở lọ màu nào'),ol([
+        t(`Grey rings first. A grey ring is a freed ring with no jar of its color on top. The slot opens a jar of that color. If several colors wait, it takes the color of the ring freed first.`,
+          `Ưu tiên vòng xám. Vòng xám là vòng đã gỡ được nhưng phía trên chưa có lọ cùng màu. Ô mở lọ màu đó. Nếu nhiều màu đang chờ, lấy màu của vòng được gỡ sớm nhất.`),
+        t(`No grey ring: the slot opens the next jar in the queue.`,
+          `Không có vòng xám: ô mở lọ kế tiếp trong hàng chờ.`)
+      ])+
+        `<p class="note">${t(`The jar is taken out of the queue with its number, so each color still matches its pieces. The jars after it move up.`,`Lọ được lấy ra khỏi hàng chờ, giữ nguyên số trên lọ, nên tổng mỗi màu vẫn khớp số vật. Các lọ sau dồn lên.`)}</p>`)+
+      panel(t('Look','Hình ảnh'),
+        kv([
+          [nm('Locked','Đang khóa'),t(`Jar with a “+” and an “AD” tag. The lid shows the color the slot would open now, by the rule above.`,`Lọ có dấu “+” và nhãn “AD”. Nắp lọ hiện màu mà ô sẽ mở lúc này, theo quy tắc ở trên.`)],
+          [nm('Lid update','Đổi màu nắp'),t(`The lid color changes when the answer changes: a ring turns grey, or a jar leaves.`,`Màu nắp đổi khi kết quả đổi: có vòng chuyển xám, hoặc có lọ bay đi.`)],
+          [nm('Open','Đã mở'),t(`The “+” and “AD” go. It is a normal jar with its counter (0/1).`,`Dấu “+” và nhãn “AD” mất. Ô thành lọ thường có bộ đếm (0/1).`)]
+        ]))+
+      panel(t('Flow','Diễn biến'),ol([
+        t(`Tap the RV Slot: the rewarded ad plays. The level timer pauses.`,`Chạm ô quảng cáo thưởng: quảng cáo có thưởng chạy. Đồng hồ màn tạm dừng.`),
+        t(`Ad ends: the slot opens with the lid color. Grey rings of that color fly in at once.`,`Hết quảng cáo: ô mở ra với màu nắp. Vòng xám cùng màu bay vào lọ ngay.`),
+        t(`For the rest of the level it works like the other 4 slots: a full jar leaves, the next jar in the queue takes its place.`,`Đến hết màn, ô hoạt động như 4 ô kia: lọ đầy bay đi, lọ kế tiếp trong hàng chờ vào thay.`)+' '+inf,
+        t(`A new level or a restart: the slot is locked again.`,`Màn mới hoặc chơi lại: ô khóa lại.`)+' '+inf
+      ]))+
+      panel(t('Edge cases','Trường hợp đặc biệt'),
+        table(t('RV Slot edge cases','Trường hợp đặc biệt của ô quảng cáo thưởng'),[t('Case','Trường hợp'),t('Result','Kết quả')],[
+          [t('Ad closed early or failed','Quảng cáo tắt sớm hoặc lỗi'),t('Slot stays locked','Ô vẫn khóa')],
+          [t('No ad available','Không có quảng cáo'),t('Slot dimmed, cannot be tapped','Ô bị mờ, không chạm được')],
+          [t('No grey ring and the queue is empty','Không có vòng xám và hết hàng chờ'),t('Nothing to open: slot dimmed, cannot be tapped','Không còn lọ để mở: ô bị mờ, không chạm được')],
+          [t('While the ad plays','Lúc quảng cáo chạy'),t('All input locked, level timer paused','Khóa mọi thao tác, đồng hồ màn tạm dừng')]
+        ],'compact')+
+        `<p class="note">${t(`First-time tutorial: see <a href="#rv-slot-tutorial">2.6</a>.`,`Hướng dẫn lần đầu: xem <a href="#rv-slot-tutorial">2.6</a>.`)}</p>`))+
 
     sys(nm('Level loop back','Lặp lại màn chơi'),
       lead(t(`After the last level, earlier levels replay. The level number keeps counting up.`,
@@ -1244,9 +1280,29 @@ function view(l){
     `<p class="note">${t(`Flow seen at levels 4 and 8 (with the old boosters), kept for all three: the screen dims, the booster icon glows in the middle with “Đã mở khóa trợ lực!”, “Chạm để tiếp tục” (tap to continue). Then a tooltip names the booster and a green “Sử dụng” (Use) button appears. The button is tagged “Miễn phí” (free) for this first use. The badge shows 3 afterwards.`,
       `Diễn biến thấy ở màn 4 và 8 (với booster cũ), dùng cho cả ba: màn hình tối lại, biểu tượng booster sáng ở giữa kèm “Đã mở khóa trợ lực!”, “Chạm để tiếp tục”. Sau đó tooltip ghi tên booster và hiện nút xanh “Sử dụng”. Nút có nhãn “Miễn phí” cho lần dùng đầu. Sau đó chấm đỏ ghi 3.`)}</p>`;
 
+  /* PER GAME: RV Slot tutorial (1.3), shown once */
+  B['rv-slot-tutorial']=`<p>${t(`Shows once, the first time a ring turns grey, from level 6 (<code>rv_slot_tutorial_level</code>). It explains why the RV Slot helps. It never makes the player watch the ad, and it closes by itself when it ends.`,
+      `Hiện 1 lần, lúc vòng đầu tiên chuyển xám, từ màn 6 (<code>rv_slot_tutorial_level</code>). Flow giải thích vì sao ô quảng cáo thưởng có ích. Flow không bắt người chơi xem quảng cáo, và tự tắt khi chạy xong.`)}</p>`+
+    ul([
+      t(`Trigger: level ≥ 6, a freed ring turns grey (no jar of its color on top), and the RV Slot is still locked. If the slot is already open, wait for the next level.`,`Điều kiện chạy: màn ≥ 6, có vòng được gỡ chuyển xám (phía trên chưa có lọ cùng màu), và ô quảng cáo thưởng còn khóa. Nếu ô đã mở thì chờ màn sau.`),
+      t(`It waits until the ring stops turning and no piece is flying to a jar.`,`Chờ tới khi vòng ngừng xoay và không còn vật nào đang bay vào lọ.`),
+      t(`The level timer pauses while the flow shows.`,`Đồng hồ màn tạm dừng trong lúc flow hiện.`),
+      t(`<code>{color}</code> is the grey ring's color. By the rule in 1.3, the RV Slot lid shows the same color.`,`<code>{color}</code> là màu của vòng xám. Theo quy tắc ở 1.3, nắp ô quảng cáo thưởng hiện cùng màu đó.`)
+    ])+
+    table(t('RV Slot tutorial steps','Các bước hướng dẫn ô quảng cáo thưởng'),
+    [t('Step','Bước'),t('Complete condition','Điều kiện hoàn thành'),t('Highlight','Phần được làm nổi bật'),t('Text box','Nội dung hộp thoại'),t('Progress save','Lưu tiến độ')],
+    [
+      [t('Show the grey ring','Chỉ vòng xám'),t('The player taps anywhere.','Người chơi chạm vào bất kỳ đâu.'),
+       t('The grey ring, the rest of the screen dimmed','Vòng xám, phần còn lại của màn bị làm tối'),popup('The {color} bottle<br>hasn\'t appeared yet','Lọ {màu} chưa xuất hiện'),dash],
+      [t('Show the RV Slot','Chỉ ô quảng cáo thưởng'),t('The player taps anywhere, or nothing happens for TBD s: the flow closes. A tap on the RV Slot also plays the ad (1.3).','Người chơi chạm vào bất kỳ đâu, hoặc không làm gì trong TBD giây: flow tắt. Chạm vào ô quảng cáo thưởng thì quảng cáo chạy luôn (1.3).'),
+       t('The grey ring and the RV Slot, with a hand pointer on the slot','Vòng xám và ô quảng cáo thưởng, có bàn tay chỉ vào ô'),popup('Unlock the {color} bottle<br>early with an ad','Mở sớm lọ {màu} bằng quảng cáo'),t('Yes','Có')]
+    ],'wide steps-tbl')+
+    `<p class="note">${t(`Closing the flow without the ad still counts as done. The tutorial does not show again.`,`Tắt flow mà không xem quảng cáo vẫn tính là xong. Hướng dẫn không hiện lại.`)}</p>`;
+
   /* PER GAME: every element and booster with its unlock level, sorted by level */
   const stops=[
     [1,t('First tutorial','Hướng dẫn đầu tiên'),'ftue','ftue-steps','FTUE'],
+    [6,t('RV Slot','Ô quảng cáo thưởng'),'ftue','rv-slot-tutorial',t('Tutorial','Hướng dẫn')],
     [7,`${P.bar} + ${P.el1}`,'elem','elements-mechanics'],[12,P.el2,'elem','elements-mechanics'],
     [17,P.el3,'elem','elements-mechanics'],[22,P.el4,'elem','elements-mechanics'],
     ['TBD',P.bo1,'boost','booster-mechanics'],['TBD',P.bo2,'boost','booster-mechanics'],
@@ -1254,7 +1310,7 @@ function view(l){
   ];
   B['ftue--tutorial:after']=`<div class="glance">
     <h4>${t('Unlock order at a glance','Thứ tự mở khóa theo màn')}</h4>
-    <p>${t('Sections 2.3 to 2.5 on one line, in level order.','Gom các mục 2.3 đến 2.5 trên một dòng, theo thứ tự màn chơi.')}</p>
+    <p>${t('Sections 2.3 to 2.6 on one line, in level order.','Gom các mục 2.3 đến 2.6 trên một dòng, theo thứ tự màn chơi.')}</p>
     <ol class="timeline">${stops.map(s=>`<li class="${s[2]}"><span class="lv">${t('Level','Màn')} ${s[0]}</span><span class="nm"><a href="#${s[3]}">${s[1]}</a></span><span class="kd">${s[4]||(s[2]==='boost'?t('Booster','Công cụ hỗ trợ'):t('Element','Yếu tố đặc biệt'))}</span></li>`).join('')}</ol>
   </div>`;
 
@@ -1287,7 +1343,7 @@ function view(l){
     ]));
 
   B['core-game-object-concept']+=ent(nm('Color jar','Lọ màu'),params([
-      [t('Look','Hình ảnh'),t('Clear glass jar with a colored lid. Counter under it: 0/1. The ad slot shows “+” and an “AD” tag.','Lọ thủy tinh trong, nắp màu. Bộ đếm bên dưới: 0/1. Ô quảng cáo hiện “+” và nhãn “AD”.')],
+      [t('Look','Hình ảnh'),t('Clear glass jar with a colored lid. Counter under it: 0/1. The ad slot shows “+” and an “AD” tag; its lid shows the color it would open (1.3).','Lọ thủy tinh trong, nắp màu. Bộ đếm bên dưới: 0/1. Ô quảng cáo hiện “+” và nhãn “AD”; nắp hiện màu mà ô sẽ mở (1.3).')],
       [t('Animation','Chuyển động'),t('A ring flies into its jar in a long arc, the jar fills with its color and shows 1/1, then flies away. The next jar slides in. A freed ring with no jar turns dark grey and shakes.','Vòng bay vào lọ theo một đường cong dài, lọ đầy màu và hiện 1/1, rồi bay đi. Lọ tiếp theo trượt vào. Vòng được gỡ mà không có lọ thì chuyển xám tối và rung.')]
     ]));
 
@@ -1368,6 +1424,9 @@ function view(l){
     rc(t('Themes','Theme'),[
       ['theme_2_unlock_level',t('Level where theme 2 unlocks','Màn mở khóa theme 2'),'11',t('level','màn')],
       ['theme_3_unlock_level',t('Level where theme 3 unlocks','Màn mở khóa theme 3'),'21',t('level','màn')]
+    ])+
+    rc(t('RV Slot','Ô quảng cáo thưởng'),[
+      ['rv_slot_tutorial_level',t('Level from which the RV Slot tutorial can show','Màn bắt đầu có thể hiện hướng dẫn ô quảng cáo thưởng'),'6',t('level','màn')]
     ])+
     rc(t('Lives','Mạng'),[
       ['lives_max',t('Maximum lives','Số mạng tối đa'),'5',lives],
@@ -1579,6 +1638,12 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('Dec 11, 2026','11/12/2026'),
+      ent(t('RV Slot','Ô quảng cáo thưởng'),ul([
+        t(`New system in 1.3: the 5th jar slot opens after a rewarded ad. It opens a jar for grey rings first (ring freed first), then the next jar in the queue. The lid shows that color.`,`Thêm hệ thống ở 1.3: ô lọ thứ 5 mở sau khi xem quảng cáo có thưởng. Ô ưu tiên mở lọ cho vòng xám (vòng gỡ sớm nhất), sau đó tới lọ kế tiếp trong hàng chờ. Nắp lọ hiện màu đó.`),
+        t(`New section 2.6 RV Slot tutorial: 2 steps, once, at the first grey ring from level 6. It closes by itself and never forces the ad.`,`Thêm mục 2.6 Hướng dẫn ô quảng cáo thưởng: 2 bước, 1 lần, lúc gặp vòng xám đầu tiên từ màn 6. Tự tắt, không bắt xem quảng cáo.`),
+        t(`New remote config key <code>rv_slot_tutorial_level</code> (6).`,`Thêm key cấu hình từ xa <code>rv_slot_tutorial_level</code> (6).`)
+      ])))+
     day(t('Dec 6, 2026','06/12/2026'),
       ent(t('FTUE Level win logic','FTUE Level win logic'),ul([
         t(`New section 2.2 FTUE Level win logic, same as the GDD template. FTUE steps and tutorials move to 2.3–2.5.`,`Thêm mục 2.2 FTUE Level win logic, giống GDD template. Các bước FTUE và hướng dẫn chuyển sang 2.3–2.5.`),
