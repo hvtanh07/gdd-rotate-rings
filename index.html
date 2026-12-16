@@ -1174,22 +1174,22 @@ function view(l){
       t(`It removes nothing. The player still makes every move.`,`Không xóa gì. Người chơi vẫn tự xoay.`),
       t(`The light stays until the next move. TBD.`,`Đèn sáng tới lần xoay tiếp theo. Chưa chốt (TBD).`),
       t(`Animation: a yellow glow pulses around each movable ring.`,`Hiệu ứng: viền vàng nhấp nháy quanh mỗi vòng xoay được.`)
-    ]),unlockB('TBD'),demo('hint'))+
+    ]),unlockB(4),demo('hint'))+
     ent(N.bo2,ul([
       t(`Tap the button, then tap a connector (an arm and its plug): the saw cuts it.`,`Chạm nút, rồi chạm vào một đầu nối (tay nối và đầu tròn): cưa cắt nó.`),
       t(`That link is gone. A piece left with no links shatters, as with a normal clear.`,`Liên kết đó mất. Vật nào hết liên kết thì vỡ, như khi dọn bình thường.`),
       t(`Only the link is removed. Both rings stay if they still have other links.`,`Chỉ mất liên kết. Hai vòng vẫn còn nếu còn liên kết khác.`),
       t(`Can it cut a ${P.el1}: TBD. Tapping a ring or empty space: TBD.`,`Cắt được ${P.el1} không: chưa chốt (TBD). Chạm vào vòng hoặc chỗ trống: chưa chốt (TBD).`),
       t(`Animation: a hand saw (red handle, grey toothed blade) saws back and forth on the arm, then the arm breaks into shards.`,`Hiệu ứng: cưa tay (cán đỏ, lưỡi răng cưa xám) kéo qua lại trên tay nối, rồi tay nối vỡ thành mảnh.`)
-    ]),unlockB('TBD'),demo('saw'))+
+    ]),unlockB(8),demo('saw'))+
     ent(N.bo3,ul([
       t(`Tap the button, then tap any ring: that ring is removed from the level.`,`Chạm nút, rồi chạm vào vòng bất kỳ: vòng đó bị xóa khỏi màn.`),
       t(`Every link it had goes with it. Rings left with no links shatter too, so one use can clear a chain.`,`Mọi liên kết của nó mất theo. Vòng nào hết liên kết cũng vỡ, nên một lần dùng có thể dọn cả chuỗi.`),
       t(`The strongest booster: ${P.bo2} removes one link, ${P.bo3} removes a whole ring.`,`Booster mạnh nhất: ${P.bo2} xóa một liên kết, ${P.bo3} xóa cả một vòng.`),
       t(`Works on a ${P.el3} that is still locked. ${P.el1} and ${P.el2}: TBD.`,`Dùng được lên ${P.el3} còn khóa. ${P.el1} và ${P.el2}: chưa chốt (TBD).`),
       t(`Animation: a hammer swings down on the ring, the ring shatters.`,`Hiệu ứng: búa vung xuống vòng, vòng vỡ vụn.`)
-    ]),unlockB('TBD'),demo('remove'))+
-    `<p class="note">${t(`Unlock levels are TBD. In the video, booster slots unlock at levels 4 and 8.`,`Màn mở khóa chưa chốt (TBD). Trong video, ô booster mở ở màn 4 và màn 8.`)}</p>`;
+    ]),unlockB(11),demo('remove'))+
+    `<p class="note">${t(`Unlock levels: ${P.bo1} at 4, ${P.bo2} at 8, ${P.bo3} (hammer) at 11.`,`Màn mở khóa: ${P.bo1} màn 4, ${P.bo2} màn 8, ${P.bo3} (búa) màn 11.`)}</p>`;
 
   /* ===== 2. FTUE & tutorial ===== */
   B['ftue--tutorial']=`<p class="sec-intro">${t(
@@ -1273,9 +1273,9 @@ function view(l){
   B['booster-tutorial']=table(t('Booster tutorial','Hướng dẫn công cụ hỗ trợ'),
     [t('Booster','Công cụ'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn'),t('Free boosters','Số lượt tặng')],
     [
-      [N.bo1,popup('Hint<br>Highlight movable rings','Gợi ý<br>Làm sáng các vòng xoay được'),lvl('TBD'),lvl(3)],
-      [N.bo2,popup('Saw<br>Remove a connector','Cưa<br>Xóa một đầu nối'),lvl('TBD'),lvl(3)],
-      [N.bo3,popup('Remove<br>Remove a ring','Xóa vòng<br>Xóa một vòng'),lvl('TBD'),lvl(3)]
+      [N.bo1,popup('Hint<br>Highlight movable rings','Gợi ý<br>Làm sáng các vòng xoay được'),lvl(4),lvl(3)],
+      [N.bo2,popup('Saw<br>Remove a connector','Cưa<br>Xóa một đầu nối'),lvl(8),lvl(3)],
+      [N.bo3,popup('Remove<br>Remove a ring','Xóa vòng<br>Xóa một vòng'),lvl(11),lvl(3)]
     ])+
     `<p class="note">${t(`Flow seen at levels 4 and 8 (with the old boosters), kept for all three: the screen dims, the booster icon glows in the middle with “Đã mở khóa trợ lực!”, “Chạm để tiếp tục” (tap to continue). Then a tooltip names the booster and a green “Sử dụng” (Use) button appears. The button is tagged “Miễn phí” (free) for this first use. The badge shows 3 afterwards.`,
       `Diễn biến thấy ở màn 4 và 8 (với booster cũ), dùng cho cả ba: màn hình tối lại, biểu tượng booster sáng ở giữa kèm “Đã mở khóa trợ lực!”, “Chạm để tiếp tục”. Sau đó tooltip ghi tên booster và hiện nút xanh “Sử dụng”. Nút có nhãn “Miễn phí” cho lần dùng đầu. Sau đó chấm đỏ ghi 3.`)}</p>`;
@@ -1302,11 +1302,11 @@ function view(l){
   /* PER GAME: every element and booster with its unlock level, sorted by level */
   const stops=[
     [1,t('First tutorial','Hướng dẫn đầu tiên'),'ftue','ftue-steps','FTUE'],
+    [4,P.bo1,'boost','booster-mechanics'],
     [6,t('RV Slot','Ô quảng cáo thưởng'),'ftue','rv-slot-tutorial',t('Tutorial','Hướng dẫn')],
-    [7,`${P.bar} + ${P.el1}`,'elem','elements-mechanics'],[12,P.el2,'elem','elements-mechanics'],
-    [17,P.el3,'elem','elements-mechanics'],[22,P.el4,'elem','elements-mechanics'],
-    ['TBD',P.bo1,'boost','booster-mechanics'],['TBD',P.bo2,'boost','booster-mechanics'],
-    ['TBD',P.bo3,'boost','booster-mechanics']
+    [7,`${P.bar} + ${P.el1}`,'elem','elements-mechanics'],[8,P.bo2,'boost','booster-mechanics'],
+    [11,P.bo3,'boost','booster-mechanics'],[12,P.el2,'elem','elements-mechanics'],
+    [17,P.el3,'elem','elements-mechanics'],[22,P.el4,'elem','elements-mechanics']
   ];
   B['ftue--tutorial:after']=`<div class="glance">
     <h4>${t('Unlock order at a glance','Thứ tự mở khóa theo màn')}</h4>
@@ -1638,6 +1638,10 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('Dec 16, 2026','16/12/2026'),
+      ent(t('Booster unlock levels','Màn mở khóa booster'),ul([
+        t(`${P.bo1} unlocks at level 4, ${P.bo2} at level 8, ${P.bo3} (hammer) at level 11.`,`${P.bo1} mở ở màn 4, ${P.bo2} ở màn 8, ${P.bo3} (búa) ở màn 11.`)
+      ])))+
     day(t('Dec 11, 2026','11/12/2026'),
       ent(t('RV Slot','Ô quảng cáo thưởng'),ul([
         t(`Confirmed: the open slot stays open for the rest of the level, and it locks again on a new level or a restart.`,`Đã xác nhận: ô đã mở giữ tới hết màn, và khóa lại khi sang màn mới hoặc chơi lại.`),
